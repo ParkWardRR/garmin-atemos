@@ -1,0 +1,33 @@
+{
+  "band": "us-murs-high",
+  "center_hz": 154585000,
+  "sample_rate": 250000,
+  "seconds": 150.0,
+  "frame_ms": 20.0,
+  "channels": [
+    {
+      "channel_hz": 154570000,
+      "offset_hz": -15000,
+      "frames": 7500,
+      "floor_dbfs": -36.59,
+      "peak_dbfs": -33.23,
+      "peak_over_floor_db": 3.36,
+      "p99_over_floor_db": 1.73,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    },
+    {
+      "channel_hz": 154600000,
+      "offset_hz": 15000,
+      "frames": 7500,
+      "floor_dbfs": -36.64,
+      "peak_dbfs": -33.52,
+      "peak_over_floor_db": 3.11,
+      "p99_over_floor_db": 1.88,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    }
+  ]
+}

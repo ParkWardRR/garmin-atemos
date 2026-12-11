@@ -56,6 +56,31 @@ antennas and gain:
 Every MURS channel sat within about a decibel of its neighbours in the same
 capture. The chain hears VHF; the MURS channels were empty.
 
+## Repeat scans
+
+Each scan is one listening window, so they accumulate here rather than
+replacing each other. `scripts/scan.sh` runs one end to end: control, two
+capture rounds on all three radios, analysis.
+
+| Scan | Local time | Per centre | Control margin | Frames | Preamble candidates |
+|---|---|---|---|---|---|
+| `hunt-*` | 10 Dec 2026, 22:06 (night) | 150 s | +13.9 / +18.7 / +21.3 dB | 0 | 0 |
+| `scan-20261211-1112-*` | 11 Dec 2026, 11:12 (midday) | 150 s | +19.3 dB | 0 | 0 |
+
+The midday scan was added because a hunting collar is likelier to be switched
+on in daylight than at ten at night. Same result: no frames, no preamble
+candidates on either centre on any radio, no sample drops, and every MURS
+channel within 2.1–3.6 dB of its own floor — a burst would stand tens of dB
+clear.
+
+One operational note from that scan. Which dongle is unclaimed is **not
+stable**: `readsb` was moved onto `86007964` on the evening of 10 December
+because that dongle carries the building's good 1090 MHz antenna, leaving the
+dongle *named* `adsb1090` idle. The first control capture failed because it
+assumed the old owner. `scan.sh` now takes its control inside the service
+outage for that reason. Everything here addresses radios by serial, never by
+index — the enumeration order changed between the two scans.
+
 ## What it does not rule out
 
 A US collar using a packet format that shares none of the Atemos preamble; a

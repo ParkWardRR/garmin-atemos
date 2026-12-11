@@ -1,0 +1,14 @@
+note: the us-murs-high packet format is unverified (channel plan documented by Garmin; packet format unverified); a silent run is the expected result
+{
+  "samples": 37500000,
+  "windows": 334,
+  "preamble_candidates": 0,
+  "checksum_valid": 0,
+  "checksum_rejected": 0,
+  "ambiguous_bursts": 0,
+  "duplicates": 0,
+  "position_candidates": 0,
+  "channels_searched": 2,
+  "channels_skipped": 0,
+  "processing_seconds": 25.533895217900863
+}
