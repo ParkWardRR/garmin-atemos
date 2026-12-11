@@ -1,0 +1,21 @@
+{
+  "band": "fw-153",
+  "center_hz": 153000000,
+  "sample_rate": 250000,
+  "seconds": 300.0,
+  "frame_ms": 20.0,
+  "channels": [
+    {
+      "channel_hz": 153000000,
+      "offset_hz": 0,
+      "frames": 15000,
+      "floor_dbfs": -35.79,
+      "peak_dbfs": -34.68,
+      "peak_over_floor_db": 1.11,
+      "p99_over_floor_db": 0.65,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": true
+    }
+  ]
+}

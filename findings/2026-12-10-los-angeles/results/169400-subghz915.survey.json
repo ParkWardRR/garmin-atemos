@@ -1,0 +1,69 @@
+{
+  "band": "eu-169",
+  "center_hz": 169400000,
+  "sample_rate": 250000,
+  "seconds": 300.0,
+  "frame_ms": 20.0,
+  "channels": [
+    {
+      "channel_hz": 169412500,
+      "offset_hz": 12500,
+      "frames": 15000,
+      "floor_dbfs": -40.44,
+      "peak_dbfs": -35.67,
+      "peak_over_floor_db": 4.77,
+      "p99_over_floor_db": 2.94,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    },
+    {
+      "channel_hz": 169425000,
+      "offset_hz": 25000,
+      "frames": 15000,
+      "floor_dbfs": -40.83,
+      "peak_dbfs": -36.51,
+      "peak_over_floor_db": 4.32,
+      "p99_over_floor_db": 2.95,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    },
+    {
+      "channel_hz": 169437500,
+      "offset_hz": 37500,
+      "frames": 15000,
+      "floor_dbfs": -40.9,
+      "peak_dbfs": -36.48,
+      "peak_over_floor_db": 4.41,
+      "p99_over_floor_db": 2.86,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    },
+    {
+      "channel_hz": 169450000,
+      "offset_hz": 50000,
+      "frames": 15000,
+      "floor_dbfs": -40.81,
+      "peak_dbfs": -36.32,
+      "peak_over_floor_db": 4.49,
+      "p99_over_floor_db": 2.9,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    },
+    {
+      "channel_hz": 169462500,
+      "offset_hz": 62500,
+      "frames": 15000,
+      "floor_dbfs": -40.75,
+      "peak_dbfs": -36.44,
+      "peak_over_floor_db": 4.31,
+      "p99_over_floor_db": 2.95,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atemos to MURS — the Los Angeles hunt, 10 Dec 2026</title>
+<style>
+  :root { color-scheme: light dark;
+    --surface-1:#ffffff; --surface-2:#f7f7f7; --line:#e4e4e4;
+    --text-primary:#191919; --text-secondary:#666666;
+    --s1:#257de0; --s2:#f47230; --s3:#00b894; }
+  @media (prefers-color-scheme: dark) { :root {
+    --surface-1:#191919; --surface-2:#202020; --line:#333333;
+    --text-primary:#efefef; --text-secondary:#9c9c9c;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; } }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px 24px 72px; background:var(--surface-1); color:var(--text-primary);
+    font:15px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:960px; margin:0 auto; }
+  h1 { font-size:28px; line-height:1.25; margin:0 0 6px; letter-spacing:-.02em; }
+  h2 { font-size:19px; margin:44px 0 10px; letter-spacing:-.01em; }
+  h3 { font-size:15px; margin:26px 0 6px; }
+  p, li { color:var(--text-primary); }
+  .sub { color:var(--text-secondary); margin:0 0 28px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:24px 0 8px; }
+  .tile { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .tile .n { font-size:26px; font-weight:650; letter-spacing:-.02em; }
+  .tile .l { font-size:12.5px; color:var(--text-secondary); }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; margin:10px 0 6px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-secondary);
+    font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; }
+  .dim { color:var(--text-secondary); }
+  .strong { font-weight:650; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px 16px;
+    overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; }
+  .card { background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .legend { display:flex; gap:18px; flex-wrap:wrap; margin:4px 0 2px; font-size:13px;
+    color:var(--text-secondary); }
+  .key { display:flex; align-items:center; gap:7px; }
+  .key i { width:11px; height:11px; border-radius:3px; display:inline-block; }
+  .key i.s1, .bar.s1 rect { background:var(--s1); fill:var(--s1); }
+  .key i.s2, .bar.s2 rect { background:var(--s2); fill:var(--s2); }
+  .key i.s3, .bar.s3 rect { background:var(--s3); fill:var(--s3); }
+  .bar rect { stroke:var(--surface-2); stroke-width:2; }
+  .bar:hover rect { stroke:var(--text-primary); }
+  svg text { fill:var(--text-secondary); font:11px ui-sans-serif,-apple-system,sans-serif; }
+  svg text.value { fill:var(--text-primary); font-size:10.5px; font-variant-numeric:tabular-nums; }
+  svg text.axis { font-size:11px; }
+  svg text.axis.dim { fill:var(--text-secondary); font-size:10px; }
+  .grid { stroke:var(--line); stroke-width:1; }
+  .axisline { stroke:var(--text-secondary); stroke-width:1; }
+  .note { border-left:3px solid var(--s2); padding:2px 0 2px 14px; margin:18px 0; color:var(--text-primary); }
+  footer { margin-top:52px; padding-top:18px; border-top:1px solid var(--line); color:var(--text-secondary);
+    font-size:12.5px; }
+  a { color:var(--s1); }
+</style></head>
+<body><main>
+
+<h1>Atemos to MURS: hunting a Garmin dog collar over Los Angeles</h1>
+<p class="sub">10 December 2026 · abaco, 34.0347&deg;&nbsp;N 118.4682&deg;&nbsp;W · three RTL-SDRs ·
+95 minutes of VHF analysed · <span class="mono">garmin-atemos</span></p>
+
+<div class="tiles">
+  <div class="tile"><div class="n">0</div><div class="l">collar frames decoded</div></div>
+  <div class="tile"><div class="n">4</div><div class="l">preamble candidates</div></div>
+  <div class="tile"><div class="n">12,676</div><div class="l">processing windows</div></div>
+  <div class="tile"><div class="n">+21 dB</div><div class="l">control signal margin</div></div>
+</div>
+
+<h2>The question</h2>
+<p>This decoder was built for Garmin's <strong>Atemos K5/KT15</strong>, which is the European and Asian
+version of its dog-tracking system: five 12.5&nbsp;kHz channels between 169.4125 and 169.4625&nbsp;MHz. That
+block is a European allocation. abaco sits in Los Angeles, where Garmin's equivalent collars &mdash; the
+<strong>DC&nbsp;40</strong>, <strong>T&nbsp;5</strong> and <strong>TT&nbsp;15</strong> &mdash; transmit on the
+five US <strong>MURS</strong> channels at 151.820, 151.880, 151.940, 154.570 and 154.600&nbsp;MHz instead. So
+the receiver was pointed 15&nbsp;MHz away from anything that could answer.</p>
+<p>Two things were done about that: the receiver was made band-agnostic so the US plan is a flag, and then
+the US plan was actually hunted with every radio on this host.</p>
+
+<h2>What changed in the code</h2>
+<ul>
+  <li><strong>Channel plans and modem profiles are now tables</strong> (<span class="mono">atemos/bands.py</span>).
+      <span class="mono">--band</span> picks <span class="mono">eu-169</span>,
+      <span class="mono">us-murs</span>, <span class="mono">us-murs-low</span>,
+      <span class="mono">us-murs-high</span> or <span class="mono">fw-153</span>;
+      <span class="mono">--phy</span> picks one of the three firmware modem profiles. The receiver reads its
+      frame geometry, filter cutoffs and accepted tone separation from the profile, so the European path is
+      numerically unchanged.</li>
+  <li><strong>A capture planner.</strong> The five MURS channels span 2.78&nbsp;MHz, which no single RTL-SDR
+      capture covers at the 6&nbsp;kHz guard this receiver keeps. <span class="mono">atemos bands</span>
+      splits them into two tunings and keeps every channel at least 12.5&nbsp;kHz off the tuner's DC spike.</li>
+  <li><strong>Garmin's collar-ID mapping.</strong> The handheld assigns a channel from the collar ID, ten IDs
+      per channel, so a known ID narrows the search to one channel.</li>
+  <li><strong>Evidence for negative results.</strong> <span class="mono">--stats</span> exposes the detector
+      counters, and <span class="mono">tools/channel_survey.py</span> measures per-channel energy with no
+      protocol assumptions.</li>
+</ul>
+<div class="note">Retuning is the easy half. The preamble, sync byte, nine-byte body and 10-bit checksum are
+still the ones read out of Atemos 7.10 firmware. No US collar firmware was analysed and no US capture has
+been decoded, so <span class="mono">--band us-murs</span> is a correctly tuned receiver, not a US decoder.</div>
+
+<h2>The rig, and whether it could hear anything at all</h2>
+<p>A quiet band only means something if the chain works. NOAA weather radio on 162.550&nbsp;MHz is a
+continuous high-power transmitter 8&nbsp;MHz above the MURS block, through the same antennas, tuners and gain
+setting. All three radios see it well clear of their own noise floor.</p>
+<table><thead><tr><th>Radio</th><th>Day job</th><th class="num">162.550 floor (dBFS)</th>
+<th class="num">off-channel refs</th><th class="num">margin</th></tr></thead>
+<tbody><tr><td class="mono">86007964</td><td class="dim">spare, unclaimed</td><td class="num">-28.4</td><td class="num">-42.3</td><td class="num strong">+13.9</td></tr><tr><td class="mono">subghz915</td><td class="dim">balzo sub-GHz detector, 915 MHz</td><td class="num">-19.3</td><td class="num">-38.0</td><td class="num strong">+18.7</td></tr><tr><td class="mono">adsb1090</td><td class="dim">readsb ADS-B decoder, 1090 MHz</td><td class="num">-15.3</td><td class="num">-36.6</td><td class="num strong">+21.3</td></tr></tbody></table>
+<p class="dim">Off-channel references are 162.480 and 162.620&nbsp;MHz in the same capture. A continuous
+carrier raises a channel's own median, so it shows as a raised floor rather than as a peak &mdash; which is
+why the comparison is against neighbouring channels.</p>
+
+<h2>What the MURS channels looked like</h2>
+<p>Same measurement, same metric: each channel's noise floor against its neighbours in the same capture. The
+control stands +14 to +21&nbsp;dB above its neighbours.
+Every MURS channel sits within about a decibel of its own, which is what an empty channel looks like.</p>
+<div class="card">
+  <div class="legend"><span class="key"><i class="s1"></i>86007964</span><span class="key"><i class="s2"></i>subghz915</span><span class="key"><i class="s3"></i>adsb1090</span></div>
+  <svg viewBox="0 0 470 306" width="100%" role="img" aria-label="Channel floor relative to neighbouring channels, by radio"><line class="grid" x1="58" x2="446" y1="248.0" y2="248.0"/><text class="tick" x="48" y="252.0" text-anchor="end">0</text><line class="grid" x1="58" x2="446" y1="202.0" y2="202.0"/><text class="tick" x="48" y="206.0" text-anchor="end">5</text><line class="grid" x1="58" x2="446" y1="156.0" y2="156.0"/><text class="tick" x="48" y="160.0" text-anchor="end">10</text><line class="grid" x1="58" x2="446" y1="110.0" y2="110.0"/><text class="tick" x="48" y="114.0" text-anchor="end">15</text><line class="grid" x1="58" x2="446" y1="64.0" y2="64.0"/><text class="tick" x="48" y="68.0" text-anchor="end">20</text><line class="grid" x1="58" x2="446" y1="18.0" y2="18.0"/><text class="tick" x="48" y="22.0" text-anchor="end">25</text><line class="axisline" x1="58" x2="446" y1="248.0" y2="248.0"/><g class="bar s1"><title>86007964: +13.92 dB at 162.550 MHz</title><rect x="58" y="119.9" width="13" height="128.1" rx="4"/></g><g class="bar s2"><title>subghz915: +18.67 dB at 162.550 MHz</title><rect x="73" y="76.2" width="13" height="171.8" rx="4"/></g><g class="bar s3"><title>adsb1090: +21.34 dB at 162.550 MHz</title><rect x="88" y="51.7" width="13" height="196.3" rx="4"/></g><g class="bar s1"><title>86007964: -0.47 dB at 151.82 MHz</title><rect x="127" y="248.0" width="13" height="1.5" rx="4"/></g><g class="bar s2"><title>subghz915: -0.98 dB at 151.82 MHz</title><rect x="142" y="248.0" width="13" height="1.5" rx="4"/></g><g class="bar s3"><title>adsb1090: -1.23 dB at 151.82 MHz</title><rect x="157" y="248.0" width="13" height="1.5" rx="4"/></g><g class="bar s1"><title>86007964: +0.31 dB at 151.88 MHz</title><rect x="196" y="245.1" width="13" height="2.9" rx="4"/></g><g class="bar s2"><title>subghz915: +0.89 dB at 151.88 MHz</title><rect x="211" y="239.8" width="13" height="8.2" rx="4"/></g><g class="bar s3"><title>adsb1090: +1.13 dB at 151.88 MHz</title><rect x="226" y="237.6" width="13" height="10.4" rx="4"/></g><g class="bar s1"><title>86007964: +0.16 dB at 151.94 MHz</title><rect x="265" y="246.5" width="13" height="1.5" rx="4"/></g><g class="bar s2"><title>subghz915: +0.09 dB at 151.94 MHz</title><rect x="280" y="247.2" width="13" height="1.5" rx="4"/></g><g class="bar s3"><title>adsb1090: +0.09 dB at 151.94 MHz</title><rect x="295" y="247.2" width="13" height="1.5" rx="4"/></g><g class="bar s1"><title>86007964: +0.12 dB at 154.57 MHz</title><rect x="334" y="246.9" width="13" height="1.5" rx="4"/></g><g class="bar s2"><title>subghz915: +0.04 dB at 154.57 MHz</title><rect x="349" y="247.6" width="13" height="1.5" rx="4"/></g><g class="bar s3"><title>adsb1090: -0.06 dB at 154.57 MHz</title><rect x="364" y="248.0" width="13" height="1.5" rx="4"/></g><g class="bar s1"><title>86007964: -0.12 dB at 154.6 MHz</title><rect x="403" y="248.0" width="13" height="1.5" rx="4"/></g><g class="bar s2"><title>subghz915: -0.04 dB at 154.6 MHz</title><rect x="418" y="248.0" width="13" height="1.5" rx="4"/></g><g class="bar s3"><title>adsb1090: +0.06 dB at 154.6 MHz</title><rect x="433" y="247.4" width="13" height="1.5" rx="4"/></g><text class="value" x="64.5" y="113.9" text-anchor="middle">+13.9</text><text class="value" x="79.5" y="70.2" text-anchor="middle">+18.7</text><text class="value" x="94.5" y="45.7" text-anchor="middle">+21.3</text><text class="axis" x="79.5" y="268.0" text-anchor="middle">162.550 MHz</text><text class="axis dim" x="79.5" y="284.0" text-anchor="middle">NOAA control</text><text class="axis" x="148.5" y="268.0" text-anchor="middle">151.82 MHz</text><text class="axis dim" x="148.5" y="284.0" text-anchor="middle">MURS</text><text class="axis" x="217.5" y="268.0" text-anchor="middle">151.88 MHz</text><text class="axis dim" x="217.5" y="284.0" text-anchor="middle">MURS</text><text class="axis" x="286.5" y="268.0" text-anchor="middle">151.94 MHz</text><text class="axis dim" x="286.5" y="284.0" text-anchor="middle">MURS</text><text class="axis" x="355.5" y="268.0" text-anchor="middle">154.57 MHz</text><text class="axis dim" x="355.5" y="284.0" text-anchor="middle">MURS</text><text class="axis" x="424.5" y="268.0" text-anchor="middle">154.6 MHz</text><text class="axis dim" x="424.5" y="284.0" text-anchor="middle">MURS</text><text class="tick" x="14" y="133.0" transform="rotate(-90 14 133.0)" text-anchor="middle">dB above neighbours</text></svg>
+</div>
+<details><summary class="dim">The same numbers as a table (dB above the other channels in the same capture)</summary>
+<table><thead><tr><th>Channel</th><th></th><th class="num mono">86007964</th><th class="num mono">subghz915</th><th class="num mono">adsb1090</th></tr></thead><tbody><tr><td>162.550 MHz</td><td class="dim">NOAA control</td><td class="num">+13.92</td><td class="num">+18.67</td><td class="num">+21.34</td></tr><tr><td>151.82 MHz</td><td class="dim">MURS</td><td class="num">-0.47</td><td class="num">-0.98</td><td class="num">-1.23</td></tr><tr><td>151.88 MHz</td><td class="dim">MURS</td><td class="num">+0.31</td><td class="num">+0.89</td><td class="num">+1.13</td></tr><tr><td>151.94 MHz</td><td class="dim">MURS</td><td class="num">+0.16</td><td class="num">+0.09</td><td class="num">+0.09</td></tr><tr><td>154.57 MHz</td><td class="dim">MURS</td><td class="num">+0.12</td><td class="num">+0.04</td><td class="num">-0.06</td></tr><tr><td>154.6 MHz</td><td class="dim">MURS</td><td class="num">-0.12</td><td class="num">-0.04</td><td class="num">+0.06</td></tr></tbody></table></details>
+
+<h2>Every run</h2>
+<p>Tonight's hunt used the planner's centres at maximum tuner gain, all three radios at once, 150&nbsp;s per
+centre. The earlier captures from the same evening are included for contrast, among them one centred on
+151.880&nbsp;MHz &mdash; directly on a channel, so that channel sat on the DC spike. No run on any MURS
+channel produced a frame or even a preamble candidate; the single run that detected anything was on the
+European band, and is picked apart below.</p>
+<table><thead><tr><th>Capture</th><th>Centre (MHz)</th><th>Band</th><th>Radio</th><th class="num">Ch</th>
+<th class="num">Windows</th><th class="num">Preamble</th><th class="num">Frames</th><th>Note</th></tr></thead>
+<tbody><tr><td class="mono">hunt-151867500-86007964</td><td>151.8675</td><td class="mono">us-murs-low</td><td class="mono">86007964</td><td class="num">3</td><td class="num">334</td><td class="num">0</td><td class="num">0</td><td class="dim">tonight, planner centre</td></tr><tr><td class="mono">hunt-151867500-subghz915</td><td>151.8675</td><td class="mono">us-murs-low</td><td class="mono">subghz915</td><td class="num">3</td><td class="num">334</td><td class="num">0</td><td class="num">0</td><td class="dim">tonight, planner centre</td></tr><tr><td class="mono">hunt-151867500-adsb1090</td><td>151.8675</td><td class="mono">us-murs-low</td><td class="mono">adsb1090</td><td class="num">3</td><td class="num">334</td><td class="num">0</td><td class="num">0</td><td class="dim">tonight, planner centre</td></tr><tr><td class="mono">hunt-154585000-86007964</td><td>154.585</td><td class="mono">us-murs-high</td><td class="mono">86007964</td><td class="num">2</td><td class="num">334</td><td class="num">0</td><td class="num">0</td><td class="dim">tonight, planner centre</td></tr><tr><td class="mono">hunt-154585000-subghz915</td><td>154.585</td><td class="mono">us-murs-high</td><td class="mono">subghz915</td><td class="num">2</td><td class="num">334</td><td class="num">0</td><td class="num">0</td><td class="dim">tonight, planner centre</td></tr><tr><td class="mono">hunt-154585000-adsb1090</td><td>154.585</td><td class="mono">us-murs-high</td><td class="mono">adsb1090</td><td class="num">2</td><td class="num">334</td><td class="num">0</td><td class="num">0</td><td class="dim">tonight, planner centre</td></tr><tr><td class="mono">151880-86007964</td><td>151.88</td><td class="mono">us-murs-low</td><td class="mono">86007964</td><td class="num">3</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">centred on a channel (DC spike)</td></tr><tr><td class="mono">151880-subghz915</td><td>151.88</td><td class="mono">us-murs-low</td><td class="mono">subghz915</td><td class="num">3</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">centred on a channel (DC spike)</td></tr><tr><td class="mono">151880-adsb1090</td><td>151.88</td><td class="mono">us-murs-low</td><td class="mono">adsb1090</td><td class="num">3</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">centred on a channel (DC spike)</td></tr><tr><td class="mono">154585-86007964</td><td>154.585</td><td class="mono">us-murs-high</td><td class="mono">86007964</td><td class="num">2</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">earlier run</td></tr><tr><td class="mono">154585-subghz915</td><td>154.585</td><td class="mono">us-murs-high</td><td class="mono">subghz915</td><td class="num">2</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">earlier run</td></tr><tr><td class="mono">154585-adsb1090</td><td>154.585</td><td class="mono">us-murs-high</td><td class="mono">adsb1090</td><td class="num">2</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">earlier run</td></tr><tr><td class="mono">153000-86007964</td><td>153</td><td class="mono">fw-153</td><td class="mono">86007964</td><td class="num">1</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">firmware table entry</td></tr><tr><td class="mono">153000-subghz915</td><td>153</td><td class="mono">fw-153</td><td class="mono">subghz915</td><td class="num">1</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">firmware table entry</td></tr><tr><td class="mono">153000-adsb1090</td><td>153</td><td class="mono">fw-153</td><td class="mono">adsb1090</td><td class="num">1</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">firmware table entry</td></tr><tr><td class="mono">169400-86007964</td><td>169.4</td><td class="mono">eu-169</td><td class="mono">86007964</td><td class="num">5</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">European plan, for contrast</td></tr><tr><td class="mono">169400-subghz915</td><td>169.4</td><td class="mono">eu-169</td><td class="mono">subghz915</td><td class="num">5</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">European plan, for contrast</td></tr><tr><td class="mono">169400-adsb1090</td><td>169.4</td><td class="mono">eu-169</td><td class="mono">adsb1090</td><td class="num">5</td><td class="num">667</td><td class="num">4</td><td class="num">0</td><td class="dim">European plan, for contrast</td></tr><tr><td class="mono">151880-murs-low</td><td>151.88</td><td class="mono">us-murs-low</td><td class="mono">86007964</td><td class="num">3</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">first MURS capture</td></tr><tr><td class="mono">154585-murs-high</td><td>154.585</td><td class="mono">us-murs-high</td><td class="mono">86007964</td><td class="num">2</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">first MURS capture</td></tr><tr><td class="mono">153000-fwtable</td><td>153</td><td class="mono">fw-153</td><td class="mono">86007964</td><td class="num">1</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">firmware table entry</td></tr><tr><td class="mono">169400-maxgain</td><td>169.4</td><td class="mono">eu-169</td><td class="mono">86007964</td><td class="num">5</td><td class="num">667</td><td class="num">0</td><td class="num">0</td><td class="dim">max gain sensitivity check</td></tr></tbody></table>
+
+<h3>The one run that was not all zeros</h3>
+<p>One capture produced detections: the <strong>European</strong> 169.400&nbsp;MHz recording on the
+<span class="mono">adsb1090</span> radio, with <strong>four preamble candidates</strong> &mdash; bursts whose
+amplitude and preamble correlation were good enough to slice. All four failed the nine-byte position layout
+and its checksum, so nothing was emitted. Three things say this was noise rather than a collar:</p>
+<ul>
+  <li>The four landed on <strong>four different channels</strong> (two on 169.4125, one each on 169.4250 and
+      169.4625, none on the middle two). A collar transmits on one channel.</li>
+  <li>The survey peaks are <strong>uniform across all five channels</strong> to within 0.3&nbsp;dB
+      (5.3&ndash;5.6&nbsp;dB over floor). Energy that appears equally 50&nbsp;kHz away is broadband impulse
+      noise, not a 2.5&nbsp;kHz-wide FSK burst.</li>
+  <li>No 20&nbsp;ms frame anywhere in that capture reached floor&nbsp;+&nbsp;6&nbsp;dB, and there was no
+      repetition at the 2.5&nbsp;s cycle a collar uses.</li>
+</ul>
+<p class="dim">This is what the counters are for: four rejected candidates in 300&nbsp;s is a false-alarm rate,
+and being able to say so is the difference between a negative result and an absence of output.</p>
+
+<h3>Sweeping the other firmware modem profiles</h3>
+<p>If a US collar used a different symbol rate, preamble length or sync byte, the ordinary profile would
+never correlate. Both other profiles in the firmware were run over tonight's six captures.</p>
+<table><thead><tr><th>PHY profile</th><th class="num">Runs</th><th class="num">Windows</th>
+<th class="num">Preamble</th><th class="num">Frames</th></tr></thead>
+<tbody><tr><td class="mono">alternate</td><td class="num">6</td><td class="num">2004</td><td class="num">0</td><td class="num">0</td></tr><tr><td class="mono">diagnostic</td><td class="num">6</td><td class="num">2004</td><td class="num">0</td><td class="num">0</td></tr></tbody></table>
+
+<h3>The live path, on hardware</h3>
+<p>Piping <span class="mono">rtl_sdr</span> straight into the listener for 60&nbsp;s of real RF: 134 windows,
+three channels searched, 18&nbsp;s of processing &mdash; about 30% of real time, with no sample loss. The
+streaming receiver keeps up with a live SDR on this host.</p>
+
+<h2>What this rules out, and what it does not</h2>
+<ul>
+  <li><strong>Ruled out:</strong> a Garmin collar transmitting the Atemos nine-byte format, on any of the five
+      MURS channels, loudly enough for these antennas, during the windows measured. Also ruled out: the two
+      other firmware modem profiles on those channels, in those windows.</li>
+  <li><strong>Not ruled out:</strong> a collar on a US-specific packet format that shares none of the Atemos
+      preamble. A collar out of range, switched off, or simply not present &mdash; the most likely answer in a
+      residential neighbourhood with no hunting dogs on the air.</li>
+  <li><strong>Not ruled out:</strong> reduced sensitivity. These are 1090&nbsp;MHz and 915&nbsp;MHz antennas
+      pressed into VHF service. They hear a kilowatt-class NOAA transmitter comfortably; a 2&nbsp;W collar a
+      few kilometres away is a much weaker proposition.</li>
+  <li><strong>Settled along the way:</strong> the single <span class="mono">[R82XX] PLL not locked!</span>
+      line every <span class="mono">rtl_sdr</span> run prints appears at 1090&nbsp;MHz too, where these
+      dongles do production ADS-B work daily. It is an initialisation artifact, not a failed tune.</li>
+</ul>
+
+<h2>Reproduce it</h2>
+<pre>python3 -m atemos bands --band us-murs --collar-id 23
+rtl_sdr -f 151867500 -s 250000 - | python -m atemos listen - --band us-murs-low --stats
+rtl_sdr -f 154585000 -s 250000 - | python -m atemos listen - --band us-murs-high --stats
+python3 tools/channel_survey.py capture.cu8 --band us-murs-low --center-hz 151867500</pre>
+<p>Captures and per-run results are on abaco under
+<span class="mono">~/atemos-capture</span> and <span class="mono">~/atemos-hunt/results</span>.</p>
+
+<footer>Receive only. Everything here is a receiver; an RTL-SDR cannot transmit. Listening to your own collar,
+or to a signal you have permission to study, is the intended use.</footer>
+</main></body></html>

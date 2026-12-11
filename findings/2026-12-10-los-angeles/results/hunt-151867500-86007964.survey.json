@@ -1,0 +1,45 @@
+{
+  "band": "us-murs-low",
+  "center_hz": 151867500,
+  "sample_rate": 250000,
+  "seconds": 150.0,
+  "frame_ms": 20.0,
+  "channels": [
+    {
+      "channel_hz": 151820000,
+      "offset_hz": -47500,
+      "frames": 7500,
+      "floor_dbfs": -34.06,
+      "peak_dbfs": -32.38,
+      "peak_over_floor_db": 1.68,
+      "p99_over_floor_db": 1.09,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    },
+    {
+      "channel_hz": 151880000,
+      "offset_hz": 12500,
+      "frames": 7500,
+      "floor_dbfs": -33.54,
+      "peak_dbfs": -31.95,
+      "peak_over_floor_db": 1.59,
+      "p99_over_floor_db": 1.07,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    },
+    {
+      "channel_hz": 151940000,
+      "offset_hz": 72500,
+      "frames": 7500,
+      "floor_dbfs": -33.64,
+      "peak_dbfs": -31.91,
+      "peak_over_floor_db": 1.72,
+      "p99_over_floor_db": 1.09,
+      "frames_over_floor_6db": 0,
+      "frames_over_floor_10db": 0,
+      "on_dc_spike": false
+    }
+  ]
+}
